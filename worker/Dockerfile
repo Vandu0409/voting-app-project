@@ -1,5 +1,5 @@
 # Stage 1: Build the application using Maven
-FROM maven:3.8-openjdk-17 AS build
+FROM maven:3.9.11-amazoncorretto-21 AS build
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 RUN mvn package
 
 # Stage 2: Create the final lightweight image
-FROM openjdk:17
+FROM amazoncorretto:21
 
 WORKDIR /app
 
@@ -18,4 +18,4 @@ WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
 
 # Command to run the application
-ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD ["java", "-jar", "app.jar"]
